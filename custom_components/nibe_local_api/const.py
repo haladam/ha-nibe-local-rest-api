@@ -20,7 +20,14 @@ SENTINELS = {"s16": -32768, "u16": 65535, "s32": -2147483648, "u32": 4294967295}
 # Known firmware quirks: point_id -> corrected divisor
 # 29258: PV power divisor (also overridden by the whatsinabyte bridge).
 # 259: register export says factor 100 but the value (raw 90) is the 90 Hz limit.
-DIVISOR_OVERRIDES = {29258: 100, 259: 1}
+# 22130: "Instantaneous used power". Firmware 4.13/4.14 reported W with divisor 1; firmware 4.15
+# reports kW with divisor 1000 and 3 decimals, but the register still holds watts (raw 1283 = 1283 W,
+# same as the Modbus value). The entity keeps W with no decimals so history and automations continue.
+DIVISOR_OVERRIDES = {29258: 100, 259: 1, 22130: 1}
+# point_id -> unit the entity uses whatever the firmware reports (see 22130 above).
+UNIT_OVERRIDES = {22130: "W"}
+# point_id -> display decimals used instead of the firmware's "decimal" field.
+DECIMAL_OVERRIDES = {22130: 0}
 # point_id -> factor applied to the raw value (shown value = raw x factor; writes
 # divide by it). 14314: PV surplus power sent to the heat pump over Modbus TCP. The
 # register holds units of 10 W (the owner's Home Assistant automation writes W / 10).

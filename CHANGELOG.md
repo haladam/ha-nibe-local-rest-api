@@ -6,6 +6,11 @@ release is known to have changed.
 
 ## 0.14.4 - 2026-11-10
 
+* Heat pump software 4.15: "Electrical power, current" (point 22130) showed 0.7 W instead of 700 W. 4.15
+  reports this point as kW with divisor 1000, but the register still holds watts. The entity now keeps
+  W (so history and automations continue) with no decimals, whatever the firmware says. Added the 4.15
+  points table as a test fixture. 4.15 changes nothing else in the points table except one new point,
+  7867 "BF1 EP14 Flow Input" (the same flow as the BF1 sensor, 15.3 L/min).
 * No more "calls `device_registry.async_get_device`, which is deprecated" warning on Home Assistant 2026.8
   and later. When the heat pump's software version changes, the device is now looked up with
   `async_get_device_by_identifier` inside the integration's own config entry (the old call stops working in

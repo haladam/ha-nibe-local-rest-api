@@ -16,7 +16,7 @@ from .api import (
     bounds, clean_title, divisor, firmware_description, flag_mismatch, is_live,
     is_writable, raw_value, reported_bounds, scale_factor, unit_of,
 )
-from .const import HEATER_STEPS_POINT
+from .const import HEATER_STEPS_POINT, UNIT_OVERRIDES
 
 
 def load_data(path: str) -> dict:
@@ -435,6 +435,8 @@ def info_for(pid: int, point: dict, data: dict | None = None, menu_name: str | N
     unit_over = data.get("unit_overrides") or {}
     if key in unit_over:
         raw_unit = unit_over[key] or None
+    if pid in UNIT_OVERRIDES:
+        raw_unit = UNIT_OVERRIDES[pid]
     if raw_unit in UNITS:
         unit, dclass = UNITS[raw_unit]
     else:

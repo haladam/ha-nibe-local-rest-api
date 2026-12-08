@@ -7,9 +7,10 @@ SRC = os.path.join(REPO, "custom_components", "nibe_local_api")
 FIXTURES = os.path.join(TESTS, "fixtures")
 CARD_BUILD = os.path.join(REPO, "card", "nibe-plant-card.js")
 
-# REST exports of the points table: S1155, firmware 4.13.12 (English titles) and 4.14.6 (some German titles)
+# REST exports of the points table: S1155, firmware 4.13.12 (English titles), 4.14.6 (some German titles) and 4.15
 REST_413 = os.path.join(FIXTURES, "rest_4.13.12.json")
 REST_414 = os.path.join(FIXTURES, "rest_4.14.6.json")
+REST_415 = os.path.join(FIXTURES, "rest_4.15.json")  # firmware 4.15 (raw version 1039)
 
 # Optional: unpacked earlier releases (the folder that contains data.json) for the one-off
 # "only the intended points changed" comparisons in test_083 and test_084. Skipped when unset.

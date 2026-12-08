@@ -11,7 +11,8 @@ from .api import (
     firmware_version, heater_load_percent, heater_max_steps, heater_power_kw, scaled_value,
 )
 from .const import (
-    HEATER_MAX_POINT, HEATER_STEP_KW, HEATER_STEPS_POINT, KPI_COUNTERS, VERSION_POINT,
+    DECIMAL_OVERRIDES, HEATER_MAX_POINT, HEATER_STEP_KW, HEATER_STEPS_POINT, KPI_COUNTERS,
+    VERSION_POINT,
 )
 from .entity import NibePointEntity, enable_live_entities
 from .kpi import HEATING, HOT_WATER
@@ -466,7 +467,9 @@ class NibeSensor(NibePointEntity, SensorEntity):
                 pass
         if info.state_class:
             self._attr_state_class = SensorStateClass(info.state_class)
-        decimal = coordinator.data[point_id].get("metadata", {}).get("decimal")
+        decimal = DECIMAL_OVERRIDES.get(point_id)
+        if decimal is None:
+            decimal = coordinator.data[point_id].get("metadata", {}).get("decimal")
         if info.unit and decimal is not None and not info.options:
             self._attr_suggested_display_precision = decimal
 
